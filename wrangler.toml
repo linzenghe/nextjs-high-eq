@@ -1,0 +1,15 @@
+name = "nextjs-high-eq"
+pages_build_output_dir = ".vercel/output/static"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "high-eq-db"
+database_id = "FILL_AFTER_CREATE"
+
+[vars]
+JWT_SECRET = "dev-secret-change-in-production"
