@@ -27,7 +27,9 @@ export async function hashPassword(password: string): Promise<string> {
 
 // 验证密码
 export async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
-  const [saltHex, hashHex] = storedHash.split(':');
+  const parts = storedHash.split(':');
+  const saltHex = parts[0]!;
+  const hashHex = parts[1]!;
   const salt = new Uint8Array(saltHex.match(/.{2}/g)!.map((byte) => parseInt(byte, 16)));
   const encoder = new TextEncoder();
   const keyMaterial = await crypto.subtle.importKey(
@@ -73,7 +75,7 @@ export async function getAuthUser(request: Request, env: CloudflareEnv) {
   const match = cookie.match(/auth_token=([^;]+)/);
   if (!match) return null;
   try {
-    const payload = await verifyJwt(match[1], env.JWT_SECRET);
+    const payload = await verifyJwt(match[1]!, env.JWT_SECRET);
     const user = await env.DB.prepare('SELECT id, email, name FROM users WHERE id = ?')
       .bind(payload.id)
       .first<{ id: number; email: string; name: string }>();
